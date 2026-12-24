@@ -1,0 +1,7 @@
+MulExpr = MulExpr, ("*" | "/" | "%"), PowerExpr
+        | PowerExpr ;
+
+PowerExpr = PowerExpr, "^", Primary
+          | Primary ;
+
+MaxExpr = "max", "(", Expr, ",", Expr, ")" ;
