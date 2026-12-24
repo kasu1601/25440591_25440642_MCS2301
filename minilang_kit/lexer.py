@@ -30,6 +30,11 @@ LETTERS = set(string.ascii_letters)
 OPERATORS = ["<=", "==", "!=", "+", "-", "*", "/", "^", "%", "<", "=",
              "(", ")", ","]
 
+# Derived once, so a token costs a set lookup instead of a scan of OPERATORS.
+ALL_KEYWORDS = KEYWORDS | VARIANT_KEYWORDS
+OPERATORS_2 = {op for op in OPERATORS if len(op) == 2}
+OPERATORS_1 = {op for op in OPERATORS if len(op) == 1}
+
 
 @dataclass
 class Token:
@@ -73,17 +78,20 @@ def tokenize(source: str) -> list[Token]:
                              or source[j] == "_"):
                 j += 1
             word = source[i:j]
-            kind = "KEYWORD" if word in KEYWORDS | VARIANT_KEYWORDS else "IDENT"
+            kind = "KEYWORD" if word in ALL_KEYWORDS else "IDENT"
             tokens.append(Token(kind, word, line, start_col))
             col += j - i
             i = j
             continue
-        for op in OPERATORS:
-            if source.startswith(op, i):
-                tokens.append(Token("OP", op, line, start_col))
-                i, col = i + len(op), col + len(op)
-                break
-        else:
-            raise ParseError(line, col, f"a valid token, found '{ch}'")
+        two = source[i:i + 2]          # two-character operators first
+        if two in OPERATORS_2:
+            tokens.append(Token("OP", two, line, start_col))
+            i, col = i + 2, col + 2
+            continue
+        if ch in OPERATORS_1:
+            tokens.append(Token("OP", ch, line, start_col))
+            i, col = i + 1, col + 1
+            continue
+        raise ParseError(line, col, f"a valid token, found '{ch}'")
     tokens.append(Token("EOF", "", line, col))
     return tokens

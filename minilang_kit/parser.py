@@ -19,15 +19,22 @@ ADD_OPS = ("+", "-")
 class Parser:
     def __init__(self, tokens: list[Token], var):
         self.tokens = tokens
+        self.count = len(tokens)
         self.pos = 0
         self.var = var
+        # resolved once, so the grammar methods do not re-query the variant
         self.cmp_ops = {"<", "=="} | ({"<=", "!="} if var.has("cmp") else set())
         self.mul_ops = {"*", "/"} | ({"%"} if var.has("mod") else set())
+        self.has_neg = var.has("neg")
+        self.has_xor = var.has("xor")
+        self.has_max = var.has("max")
+        self.pow_right = var.pow_right
 
     # ---- helpers ----
 
     def peek(self, ahead: int = 0) -> Token:
-        return self.tokens[min(self.pos + ahead, len(self.tokens) - 1)]
+        i = self.pos + ahead
+        return self.tokens[i] if i < self.count else self.tokens[-1]
 
     def advance(self) -> Token:
         tok = self.tokens[self.pos]
@@ -76,7 +83,7 @@ class Parser:
 
     def parse_xor(self) -> Node:
         node = self.parse_and()
-        if self.var.has("xor"):
+        if self.has_xor:
             while self.check("IDENT", "xor"):
                 self.advance()
                 node = BinOp("xor", node, self.parse_and())
@@ -120,14 +127,14 @@ class Parser:
         return node
 
     def parse_neg(self) -> Node:
-        if self.var.has("neg") and self.check("OP", "-"):
+        if self.has_neg and self.check("OP", "-"):
             self.advance()
             return Neg(self.parse_neg())
         return self.parse_pow()
 
     def parse_pow(self) -> Node:
         node = self.parse_primary()
-        if self.var.pow_right:
+        if self.pow_right:
             if self.check("OP", "^"):
                 self.advance()
                 return BinOp("^", node, self.parse_pow())
@@ -140,7 +147,7 @@ class Parser:
     def parse_primary(self) -> Node:
         tok = self.peek()
         # works whether the lexer reserves 'max' or returns it as an identifier
-        if (self.var.has("max") and tok.value == "max"
+        if (self.has_max and tok.value == "max"
                 and self.peek(1).kind == "OP" and self.peek(1).value == "("):
             return self.parse_max()
         if tok.kind == "INT":
