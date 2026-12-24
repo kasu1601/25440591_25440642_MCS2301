@@ -1,0 +1,2 @@
+# expect check: OK
+2 ^ 3 ^ 2 - 4 - 1 * 1

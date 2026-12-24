@@ -1,0 +1,2 @@
+# expect check: OK
+if 3 < 5 then 10 else 20

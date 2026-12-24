@@ -1,0 +1,2 @@
+# expect check: OK
+let x = 10 in x + 5
