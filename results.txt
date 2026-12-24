@@ -578,163 +578,353 @@ PARSE ERROR at 3:11: expected in
 [PASS] expected: PARSE ERROR at 3:11
 
 === tests/task3/01_arithmetic.ml
+# expect ast: (+ 2 (* 3 4))
 # expect check: OK
+# expect static: 14
+# expect dynamic: 14
 2 + 3 * 4
+
+$ python3 minilang.py ast tests/task3/01_arithmetic.ml
+(+ 2 (* 3 4))
+[PASS] expected: (+ 2 (* 3 4))
 
 $ python3 minilang.py check tests/task3/01_arithmetic.ml
 OK
 [PASS] expected: OK
 
+$ python3 minilang.py run tests/task3/01_arithmetic.ml --scope=static
+14
+[PASS] expected: 14
+
+$ python3 minilang.py run tests/task3/01_arithmetic.ml --scope=dynamic
+14
+[PASS] expected: 14
+
 === tests/task3/02_boolean.ml
+# expect ast: (and true (not false))
 # expect check: OK
+# expect static: true
+# expect dynamic: true
 true and not false
+
+$ python3 minilang.py ast tests/task3/02_boolean.ml
+(and true (not false))
+[PASS] expected: (and true (not false))
 
 $ python3 minilang.py check tests/task3/02_boolean.ml
 OK
 [PASS] expected: OK
 
+$ python3 minilang.py run tests/task3/02_boolean.ml --scope=static
+true
+[PASS] expected: true
+
+$ python3 minilang.py run tests/task3/02_boolean.ml --scope=dynamic
+true
+[PASS] expected: true
+
 === tests/task3/03_let.ml
+# expect ast: (let x 10 (+ x 5))
 # expect check: OK
+# expect static: 15
+# expect dynamic: 15
 let x = 10 in x + 5
+
+$ python3 minilang.py ast tests/task3/03_let.ml
+(let x 10 (+ x 5))
+[PASS] expected: (let x 10 (+ x 5))
 
 $ python3 minilang.py check tests/task3/03_let.ml
 OK
 [PASS] expected: OK
 
+$ python3 minilang.py run tests/task3/03_let.ml --scope=static
+15
+[PASS] expected: 15
+
+$ python3 minilang.py run tests/task3/03_let.ml --scope=dynamic
+15
+[PASS] expected: 15
+
 === tests/task3/04_if.ml
+# expect ast: (if (< 3 5) 10 20)
 # expect check: OK
+# expect static: 10
+# expect dynamic: 10
 if 3 < 5 then 10 else 20
+
+$ python3 minilang.py ast tests/task3/04_if.ml
+(if (< 3 5) 10 20)
+[PASS] expected: (if (< 3 5) 10 20)
 
 $ python3 minilang.py check tests/task3/04_if.ml
 OK
 [PASS] expected: OK
 
+$ python3 minilang.py run tests/task3/04_if.ml --scope=static
+10
+[PASS] expected: 10
+
+$ python3 minilang.py run tests/task3/04_if.ml --scope=dynamic
+10
+[PASS] expected: 10
+
 === tests/task3/05_function.ml
+# expect ast: (fun square x (* x x) (call square 5))
 # expect check: OK
+# expect static: 25
+# expect dynamic: 25
 let fun square(x) = x * x in square(5)
+
+$ python3 minilang.py ast tests/task3/05_function.ml
+(fun square x (* x x) (call square 5))
+[PASS] expected: (fun square x (* x x) (call square 5))
 
 $ python3 minilang.py check tests/task3/05_function.ml
 OK
 [PASS] expected: OK
 
+$ python3 minilang.py run tests/task3/05_function.ml --scope=static
+25
+[PASS] expected: 25
+
+$ python3 minilang.py run tests/task3/05_function.ml --scope=dynamic
+25
+[PASS] expected: 25
+
 === tests/task3/06_modulo.ml
+# expect ast: (+ (* (% 7 3) 2) 1)
 # expect check: OK
+# expect static: 3
+# expect dynamic: 3
 7 % 3 * 2 + 1
+
+$ python3 minilang.py ast tests/task3/06_modulo.ml
+(+ (* (% 7 3) 2) 1)
+[PASS] expected: (+ (* (% 7 3) 2) 1)
 
 $ python3 minilang.py check tests/task3/06_modulo.ml
 OK
 [PASS] expected: OK
 
+$ python3 minilang.py run tests/task3/06_modulo.ml --scope=static
+3
+[PASS] expected: 3
+
+$ python3 minilang.py run tests/task3/06_modulo.ml --scope=dynamic
+3
+[PASS] expected: 3
+
 === tests/task3/07_max.ml
+# expect ast: (* (max (+ 1 2) 3) 2)
 # expect check: OK
+# expect static: 6
+# expect dynamic: 6
 max(1 + 2, 3) * 2
+
+$ python3 minilang.py ast tests/task3/07_max.ml
+(* (max (+ 1 2) 3) 2)
+[PASS] expected: (* (max (+ 1 2) 3) 2)
 
 $ python3 minilang.py check tests/task3/07_max.ml
 OK
 [PASS] expected: OK
 
+$ python3 minilang.py run tests/task3/07_max.ml --scope=static
+6
+[PASS] expected: 6
+
+$ python3 minilang.py run tests/task3/07_max.ml --scope=dynamic
+6
+[PASS] expected: 6
+
 === tests/task3/08_power.ml
+# expect ast: (- (- (^ (^ 2 3) 2) 4) (* 1 1))
 # expect check: OK
+# expect static: 59
+# expect dynamic: 59
 2 ^ 3 ^ 2 - 4 - 1 * 1
+
+$ python3 minilang.py ast tests/task3/08_power.ml
+(- (- (^ (^ 2 3) 2) 4) (* 1 1))
+[PASS] expected: (- (- (^ (^ 2 3) 2) 4) (* 1 1))
 
 $ python3 minilang.py check tests/task3/08_power.ml
 OK
 [PASS] expected: OK
 
+$ python3 minilang.py run tests/task3/08_power.ml --scope=static
+59
+[PASS] expected: 59
+
+$ python3 minilang.py run tests/task3/08_power.ml --scope=dynamic
+59
+[PASS] expected: 59
+
 === tests/task3/09_shadowing.ml
+# expect ast: (let x 5 (let x true x))
 # expect check: OK
+# expect static: true
+# expect dynamic: true
 let x = 5 in let x = true in x
+
+$ python3 minilang.py ast tests/task3/09_shadowing.ml
+(let x 5 (let x true x))
+[PASS] expected: (let x 5 (let x true x))
 
 $ python3 minilang.py check tests/task3/09_shadowing.ml
 OK
 [PASS] expected: OK
 
+$ python3 minilang.py run tests/task3/09_shadowing.ml --scope=static
+true
+[PASS] expected: true
+
+$ python3 minilang.py run tests/task3/09_shadowing.ml --scope=dynamic
+true
+[PASS] expected: true
+
 === tests/task3/10_arithmetic_error.ml
-# expect check: TYPE ERROR
+# expect ast: (+ 5 true)
+# expect check: TYPE ERROR: right operand of '+': expected int, got bool
 5 + true
+
+$ python3 minilang.py ast tests/task3/10_arithmetic_error.ml
+(+ 5 true)
+[PASS] expected: (+ 5 true)
 
 $ python3 minilang.py check tests/task3/10_arithmetic_error.ml
 TYPE ERROR: right operand of '+': expected int, got bool
-[PASS] expected: TYPE ERROR
+[PASS] expected: TYPE ERROR: right operand of '+': expected int, got bool
 
 === tests/task3/11_undeclared_variable.ml
-# expect check: TYPE ERROR
+# expect ast: (+ x 5)
+# expect check: TYPE ERROR: undeclared variable 'x'
 x + 5
+
+$ python3 minilang.py ast tests/task3/11_undeclared_variable.ml
+(+ x 5)
+[PASS] expected: (+ x 5)
 
 $ python3 minilang.py check tests/task3/11_undeclared_variable.ml
 TYPE ERROR: undeclared variable 'x'
-[PASS] expected: TYPE ERROR
+[PASS] expected: TYPE ERROR: undeclared variable 'x'
 
 === tests/task3/12_branch_error.ml
-# expect check: TYPE ERROR
+# expect ast: (if true 10 false)
+# expect check: TYPE ERROR: if branches must have the same type: got int and bool
 if true then 10 else false
+
+$ python3 minilang.py ast tests/task3/12_branch_error.ml
+(if true 10 false)
+[PASS] expected: (if true 10 false)
 
 $ python3 minilang.py check tests/task3/12_branch_error.ml
 TYPE ERROR: if branches must have the same type: got int and bool
-[PASS] expected: TYPE ERROR
+[PASS] expected: TYPE ERROR: if branches must have the same type: got int and bool
 
 === tests/task3/13_function_argument_error.ml
-# expect check: TYPE ERROR
+# expect ast: (fun square x (* x x) (call square true))
+# expect check: TYPE ERROR: argument of function 'square': expected int, got bool
 let fun square(x) = x * x in square(true)
+
+$ python3 minilang.py ast tests/task3/13_function_argument_error.ml
+(fun square x (* x x) (call square true))
+[PASS] expected: (fun square x (* x x) (call square true))
 
 $ python3 minilang.py check tests/task3/13_function_argument_error.ml
 TYPE ERROR: argument of function 'square': expected int, got bool
-[PASS] expected: TYPE ERROR
+[PASS] expected: TYPE ERROR: argument of function 'square': expected int, got bool
 
 === tests/task3/14_modulo_error.ml
-# expect check: TYPE ERROR
+# expect ast: (% 7 false)
+# expect check: TYPE ERROR: right operand of '%': expected int, got bool
 7 % false
+
+$ python3 minilang.py ast tests/task3/14_modulo_error.ml
+(% 7 false)
+[PASS] expected: (% 7 false)
 
 $ python3 minilang.py check tests/task3/14_modulo_error.ml
 TYPE ERROR: right operand of '%': expected int, got bool
-[PASS] expected: TYPE ERROR
+[PASS] expected: TYPE ERROR: right operand of '%': expected int, got bool
 
 === tests/task3/15_max_error.ml
-# expect check: TYPE ERROR
+# expect ast: (max true 5)
+# expect check: TYPE ERROR: first argument of max: expected int, got bool
 max(true, 5)
+
+$ python3 minilang.py ast tests/task3/15_max_error.ml
+(max true 5)
+[PASS] expected: (max true 5)
 
 $ python3 minilang.py check tests/task3/15_max_error.ml
 TYPE ERROR: first argument of max: expected int, got bool
-[PASS] expected: TYPE ERROR
+[PASS] expected: TYPE ERROR: first argument of max: expected int, got bool
 
 === tests/task3/16_function_return_error.ml
-# expect check: TYPE ERROR
+# expect ast: (fun f x true (call f 5))
+# expect check: TYPE ERROR: return type of function 'f': expected int, got bool
 let fun f(x) = true in f(5)
+
+$ python3 minilang.py ast tests/task3/16_function_return_error.ml
+(fun f x true (call f 5))
+[PASS] expected: (fun f x true (call f 5))
 
 $ python3 minilang.py check tests/task3/16_function_return_error.ml
 TYPE ERROR: return type of function 'f': expected int, got bool
-[PASS] expected: TYPE ERROR
+[PASS] expected: TYPE ERROR: return type of function 'f': expected int, got bool
 
 === tests/task3/17_condition_error.ml
-# expect check: TYPE ERROR
+# expect ast: (if 5 10 20)
+# expect check: TYPE ERROR: if condition: expected bool, got int
 if 5 then 10 else 20
+
+$ python3 minilang.py ast tests/task3/17_condition_error.ml
+(if 5 10 20)
+[PASS] expected: (if 5 10 20)
 
 $ python3 minilang.py check tests/task3/17_condition_error.ml
 TYPE ERROR: if condition: expected bool, got int
-[PASS] expected: TYPE ERROR
+[PASS] expected: TYPE ERROR: if condition: expected bool, got int
 
 === tests/task3/18_boolean_error.ml
-# expect check: TYPE ERROR
+# expect ast: (and true 5)
+# expect check: TYPE ERROR: right operand of 'and': expected bool, got int
 true and 5
+
+$ python3 minilang.py ast tests/task3/18_boolean_error.ml
+(and true 5)
+[PASS] expected: (and true 5)
 
 $ python3 minilang.py check tests/task3/18_boolean_error.ml
 TYPE ERROR: right operand of 'and': expected bool, got int
-[PASS] expected: TYPE ERROR
+[PASS] expected: TYPE ERROR: right operand of 'and': expected bool, got int
 
 === tests/task3/19_comparison_error.ml
-# expect check: TYPE ERROR
+# expect ast: (== true false)
+# expect check: TYPE ERROR: left operand of '==': expected int, got bool
 true == false
+
+$ python3 minilang.py ast tests/task3/19_comparison_error.ml
+(== true false)
+[PASS] expected: (== true false)
 
 $ python3 minilang.py check tests/task3/19_comparison_error.ml
 TYPE ERROR: left operand of '==': expected int, got bool
-[PASS] expected: TYPE ERROR
+[PASS] expected: TYPE ERROR: left operand of '==': expected int, got bool
 
 === tests/task3/20_recursion_error.ml
-# expect check: TYPE ERROR
+# expect ast: (fun f x (call f x) (call f 5))
+# expect check: TYPE ERROR: undeclared function 'f'
 let fun f(x) = f(x) in f(5)
+
+$ python3 minilang.py ast tests/task3/20_recursion_error.ml
+(fun f x (call f x) (call f 5))
+[PASS] expected: (fun f x (call f x) (call f 5))
 
 $ python3 minilang.py check tests/task3/20_recursion_error.ml
 TYPE ERROR: undeclared function 'f'
-[PASS] expected: TYPE ERROR
+[PASS] expected: TYPE ERROR: undeclared function 'f'
 
-109/109 passed
+147/147 passed
