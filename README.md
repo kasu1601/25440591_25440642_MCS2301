@@ -66,6 +66,9 @@ Build step: none, this is a Python submission.
     python minilang.py run FILE --scope=static   # result under static scoping
     python minilang.py run FILE --scope=dynamic  # result under dynamic scoping
 
+On a system where `python` is not aliased to Python 3, use `python3` instead;
+`results.txt` was generated with `python3`.
+
 For example, the scoping difference required by Task 4:
 
     python minilang.py run tests/mine/06_scope_offset.ml --scope=static    # 105
@@ -93,6 +96,10 @@ So the four commands behind `tests/mine/14_mod_sentence.ml` are exactly:
     python minilang.py check tests/mine/14_mod_sentence.ml
     python minilang.py run   tests/mine/14_mod_sentence.ml --scope=static
     python minilang.py run   tests/mine/14_mod_sentence.ml --scope=dynamic
+
+`results.txt` records all 81 invocations in full — each program, the exact
+command and its actual output — so it doubles as the complete command list for
+Appendix C.
 
 Note that `run_tests.py` overwrites `results.txt`, so pass `--out` when running
 only a subset.
