@@ -79,7 +79,8 @@ For example, the scoping difference required by Task 4:
     python run_tests.py                  # every .ml file under tests/, writes results.txt
     python run_tests.py tests/public     # the public tests only
 
-All 25 programs pass, for 81 expectations in total.
+All 47 programs pass, for 109 expectations in total: 22 in `tests/mine/`
+(Tasks 2 and 4), 20 in `tests/task3/` (Task 3) and the 5 public tests.
 
 Each program states its expected output in `# expect` lines, one per command
 that applies to it:
@@ -158,7 +159,7 @@ The attribute grammar is documented in:
 
 ### Running Task 3 Tests
 
-    python run_tests.py tests/task3 --out task3_results.txt
+    python run_tests.py tests/task3 --out task3_results.txt   # this folder only
 
 ### Test Results
 
@@ -167,6 +168,6 @@ The attribute grammar is documented in:
 - Negative test programs: 11
 - Passed tests: 20
 
-Detailed test results are available in `task3_results.txt`.
-
-Task 4 interpreter integration and full regression testing remain outstanding.
+These 20 are included in the repository-wide `results.txt`, which `run_tests.py`
+regenerates over every folder under `tests/`. Pass `--out` as above if you want
+a separate file for this folder, since the default overwrites `results.txt`.
