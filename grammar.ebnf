@@ -10,12 +10,13 @@
 
 Program = Expr ;
 
-(* General expressions *)
+(* General expressions.
+   LetExpr, FunExpr and IfExpr are alternatives of Primary rather than of
+   Expr, so a binding or a conditional may appear wherever an operand may,
+   as in 1 + (let x = 2 in x). Listing them in both places would give two
+   derivations for the same string, so they appear only under Primary. *)
 
-Expr = LetExpr
-     | FunExpr
-     | IfExpr
-     | OrExpr ;
+Expr = OrExpr ;
 
 (* Variable binding *)
 
@@ -71,6 +72,9 @@ Primary = Integer
         | Identifier
         | CallExpr
         | MaxExpr
+        | LetExpr
+        | FunExpr
+        | IfExpr
         | "(", Expr, ")" ;
 
 (* Function invocation *)
@@ -111,11 +115,18 @@ Letter = "A" | "B" | "C" | "D" | "E" | "F"
        | "s" | "t" | "u" | "v" | "w" | "x"
        | "y" | "z" ;
 
+(* Comments *)
+
+Comment = "#", { ? any character except end of line ? } ;
+
 (* Lexical restrictions:
    Whitespace is ignored between tokens.
    Identifiers and integer literals use longest-match tokenization.
    Whitespace is not permitted inside an identifier or integer.
    Reserved keywords cannot be used as identifiers.
+   A comment runs from "#" to the end of the line and is discarded before
+   parsing, but the line it occupies still counts when a parse error reports
+   a line number.
 
    Reserved keywords:
    let, in, fun, if, then, else,
