@@ -1,7 +1,53 @@
+(* MCS2301 MiniLang - Task 1 *)
+(* Index numbers: 25440591 and 25440642 *)
+(* d1 = 1, d2 = 2 *)
+(* Exponentiation: Left-associative *)
+(* Construct A: Modulo *)
+(* Construct B: Max *)
+
+Program = Expr ;
+
+Expr = LetExpr | FunExpr | IfExpr | OrExpr ;
+
+(* TODO: Define LetExpr, FunExpr and IfExpr *)
+
+OrExpr = OrExpr, "or", AndExpr
+       | AndExpr ;
+
+(* TODO: Define AndExpr using the OrExpr pattern *)
+
+NotExpr = "not", NotExpr
+        | CompareExpr ;
+
+CompareExpr = AddExpr, [("<" | "=="), AddExpr] ;
+
+AddExpr = AddExpr, ("+" | "-"), MulExpr
+        | MulExpr ;
+
 MulExpr = MulExpr, ("*" | "/" | "%"), PowerExpr
         | PowerExpr ;
 
 PowerExpr = PowerExpr, "^", Primary
           | Primary ;
 
+Primary = Integer
+        | Boolean
+        | Identifier
+        | CallExpr
+        | MaxExpr
+        | "(", Expr, ")" ;
+
 MaxExpr = "max", "(", Expr, ",", Expr, ")" ;
+
+(* TODO: Define CallExpr *)
+
+Boolean = "true" | "false" ;
+
+Integer = Digit, {Digit} ;
+
+Identifier = Letter, {Letter | Digit | "_"} ;
+
+Digit = "0" | "1" | "2" | "3" | "4"
+      | "5" | "6" | "7" | "8" | "9" ;
+
+(* TODO: Define Letter using A-Z and a-z *)
