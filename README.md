@@ -116,3 +116,57 @@ only a subset.
 - Functions take one int parameter and return an int, and are not recursive:
   the function name is not in scope inside its own body.
 - Type checking is always lexical; `--scope` only affects evaluation.
+
+## Task 3 - Static Semantics and Type Checking
+
+### Group Variant
+
+- Index numbers: 25440591 and 25440642
+- d1 = 1
+- d2 = 2
+- Exponentiation: Left-associative
+- Construct A: Modulo (%)
+- Construct B: Maximum (max)
+
+### Implementation
+
+The static type checker is implemented in `minilang_kit/typechecker.py`.
+
+It uses inherited type environments and synthesized expression types to validate MiniLang programs before execution.
+
+Supported features:
+
+- Integer and boolean literals
+- Arithmetic and comparison operators
+- Boolean operators
+- Variable declarations and lexical scope
+- Variable shadowing
+- Conditional expressions
+- Function definitions and applications
+- Modulo and maximum operations
+- Static type error detection
+
+### Attribute Grammar
+
+The attribute grammar is documented in:
+
+`docs/appendix_a_attribute_grammar.md`
+
+### Running the Type Checker
+
+    python minilang.py check tests/public/01_arithmetic.ml
+
+### Running Task 3 Tests
+
+    python run_tests.py tests/task3 --out task3_results.txt
+
+### Test Results
+
+- Total test programs: 20
+- Positive test programs: 9
+- Negative test programs: 11
+- Passed tests: 20
+
+Detailed test results are available in `task3_results.txt`.
+
+Task 4 interpreter integration and full regression testing remain outstanding.
