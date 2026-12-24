@@ -1,3 +1,4 @@
+
 (* MCS2301 MiniLang - Task 1 *)
 (* Index numbers: 25440591 and 25440642 *)
 (* d1 = 1, d2 = 2 *)
@@ -5,30 +6,65 @@
 (* Construct A: Modulo *)
 (* Construct B: Max *)
 
+(* Starting production *)
+
 Program = Expr ;
 
-Expr = LetExpr | FunExpr | IfExpr | OrExpr ;
+(* General expressions *)
 
-(* TODO: Define LetExpr, FunExpr and IfExpr *)
+Expr = LetExpr
+     | FunExpr
+     | IfExpr
+     | OrExpr ;
+
+(* Variable binding *)
+
+LetExpr = "let", Identifier, "=", Expr, "in", Expr ;
+
+(* Function definition *)
+
+FunExpr = "let", "fun", Identifier, "(", Identifier, ")",
+          "=", Expr, "in", Expr ;
+
+(* Conditional expression *)
+
+IfExpr = "if", Expr, "then", Expr, "else", Expr ;
+
+(* Boolean OR *)
 
 OrExpr = OrExpr, "or", AndExpr
        | AndExpr ;
 
-(* TODO: Define AndExpr using the OrExpr pattern *)
+(* Boolean AND *)
+
+AndExpr = AndExpr, "and", NotExpr
+        | NotExpr ;
+
+(* Boolean NOT *)
 
 NotExpr = "not", NotExpr
         | CompareExpr ;
 
+(* Non-associative comparison operators *)
+
 CompareExpr = AddExpr, [("<" | "=="), AddExpr] ;
+
+(* Left-associative addition and subtraction *)
 
 AddExpr = AddExpr, ("+" | "-"), MulExpr
         | MulExpr ;
 
+(* Multiplication, division and modulo *)
+
 MulExpr = MulExpr, ("*" | "/" | "%"), PowerExpr
         | PowerExpr ;
 
+(* Left-associative exponentiation *)
+
 PowerExpr = PowerExpr, "^", Primary
           | Primary ;
+
+(* Primary expressions *)
 
 Primary = Integer
         | Boolean
@@ -37,17 +73,53 @@ Primary = Integer
         | MaxExpr
         | "(", Expr, ")" ;
 
+(* Function invocation *)
+
+CallExpr = Identifier, "(", Expr, ")" ;
+
+(* Construct B: Maximum of two expressions *)
+
 MaxExpr = "max", "(", Expr, ",", Expr, ")" ;
 
-(* TODO: Define CallExpr *)
+(* Boolean literals *)
 
 Boolean = "true" | "false" ;
 
+(* Integer literals *)
+
 Integer = Digit, {Digit} ;
 
+(* Identifiers *)
+
 Identifier = Letter, {Letter | Digit | "_"} ;
+
+(* Numeric characters *)
 
 Digit = "0" | "1" | "2" | "3" | "4"
       | "5" | "6" | "7" | "8" | "9" ;
 
-(* TODO: Define Letter using A-Z and a-z *)
+(* Alphabetical characters *)
+
+Letter = "A" | "B" | "C" | "D" | "E" | "F"
+       | "G" | "H" | "I" | "J" | "K" | "L"
+       | "M" | "N" | "O" | "P" | "Q" | "R"
+       | "S" | "T" | "U" | "V" | "W" | "X"
+       | "Y" | "Z"
+       | "a" | "b" | "c" | "d" | "e" | "f"
+       | "g" | "h" | "i" | "j" | "k" | "l"
+       | "m" | "n" | "o" | "p" | "q" | "r"
+       | "s" | "t" | "u" | "v" | "w" | "x"
+       | "y" | "z" ;
+
+(* Lexical restrictions:
+   Whitespace is ignored between tokens.
+   Identifiers and integer literals use longest-match tokenization.
+   Whitespace is not permitted inside an identifier or integer.
+   Reserved keywords cannot be used as identifiers.
+
+   Reserved keywords:
+   let, in, fun, if, then, else,
+   true, false, and, or, not, max
+*)
+
+(* End of MiniLang grammar *)
