@@ -5,7 +5,7 @@ to write up in your own words.** The brief requires that every sentence of the
 report is your group's own, and the individual viva asks you to explain the
 grammar, parser, type checker and interpreter including your partner's parts.
 
-Limit: 5 pages, excluding the title page, Section 7 and the appendices.
+Limit: 6 pages, excluding the title page, Section 7 and the appendices.
 Every section from 2 to 6 needs a *Contributors:* line naming who did that part.
 
 ---
@@ -15,6 +15,14 @@ Every section from 2 to 6 needs a *Contributors:* line naming who did that part.
 Full name, index number and email of both members; d1 and d2 and the two extra
 constructs; Git repository URL and the commit hash of the `final` tag; the
 unlisted YouTube URL. The same two links also go in `links.txt` in the LMS ZIP.
+
+Still missing — these are ours to supply, so fill them in last:
+
+| Item | Where it also has to go | Status |
+|---|---|---|
+| Unlisted YouTube URL | title page, `README.md` line 13, `links.txt` | **TODO** |
+| Commit hash of the `final` tag | title page | **TODO** — tag the final commit first, then `git rev-parse final` |
+| Git repository URL | title page, `links.txt` | **TODO** |
 
 ---
 
@@ -197,7 +205,7 @@ you and `max` for the other.
 
 | | Contents | Status |
 |---|---|---|
-| A | Attribute grammar, Production / Semantic rules table | `docs/appendix_a_b.md` |
-| B | Big-step rules for `let`, `if`, application, as inference rules | `docs/appendix_a_b.md` |
-| C | Every test: program, command, actual output | `results.txt` — 81/81 across 25 programs |
+| A | Attribute grammar, Production / Semantic rules table | `docs/appendix_a_attribute_grammar.md` |
+| B | Big-step rules for `let`, `if`, application, as inference rules | `docs/appendix_b_operational_semantics.md` |
+| C | Every test: program, command, actual output | `results.txt` — 147/147 across 47 programs |
 | D | Full grammar and the three parse trees | `grammar.ebnf`, `parse_tree.txt` |
