@@ -51,11 +51,11 @@ The three Task 1 test sentences, whose parse trees are in `parse_tree.txt`:
 | `parse_tree.txt` | Parse trees for the three test sentences, one per line | 1 |
 | `verify_task1.py` | Independent arithmetic check of the three sentences | 1 |
 | `tests/public/` | The five public test programs | — |
-| `tests/mine/` | Our 20 test programs | — |
+| `tests/mine/` | Our 23 test programs | 2, 4 |
+| `tests/task3/` | The 20 static-semantics test programs | 3 |
 | `results.txt` | Actual output of every test, as in Appendix C | — |
 | `docs/appendix_a_attribute_grammar.md` | Appendix A: attribute grammar | 3 |
 | `docs/appendix_b_operational_semantics.md` | Appendix B: big-step rules | 4 |
-| `docs/report_notes.md` | Working notes for the report sections | — |
 
 Build step: none, this is a Python submission.
 
@@ -79,15 +79,16 @@ For example, the scoping difference required by Task 4:
     python run_tests.py                  # every .ml file under tests/, writes results.txt
     python run_tests.py tests/public     # the public tests only
 
-All 47 programs pass, for 109 expectations in total: 22 in `tests/mine/`
-(Tasks 2 and 4), 20 in `tests/task3/` (Task 3) and the 5 public tests.
+All 48 programs pass, for 151 expectations in total: 78 from the 23 programs
+in `tests/mine/` (Tasks 2 and 4), 58 from the 20 in `tests/task3/` (Task 3) and
+15 from the 5 public tests.
 
 Each program states its expected output in `# expect` lines, one per command
 that applies to it:
 
 | Programs | Commands that apply |
 |---|---|
-| `mine/01`–`08`, `13`–`16`, `18`–`19`, `public/01`–`03` | `ast`, `check`, `static`, `dynamic` |
+| `mine/01`–`08`, `13`–`16`, `18`–`19`, `21`–`23`, `public/01`–`03` | `ast`, `check`, `static`, `dynamic` |
 | `mine/09`, `10`, `17`, `20`, `public/04` | `ast`, `check` |
 | `mine/11`, `12`, `public/05` | `ast` |
 
@@ -98,7 +99,7 @@ So the four commands behind `tests/mine/14_mod_sentence.ml` are exactly:
     python minilang.py run   tests/mine/14_mod_sentence.ml --scope=static
     python minilang.py run   tests/mine/14_mod_sentence.ml --scope=dynamic
 
-`results.txt` records all 81 invocations in full — each program, the exact
+`results.txt` records all 151 invocations in full — each program, the exact
 command and its actual output — so it doubles as the complete command list for
 Appendix C.
 

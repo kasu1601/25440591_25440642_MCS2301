@@ -136,3 +136,6 @@ branch of an `if` is taken (`2` against `1`).
 | `tests/public/03_scoping.ml` | 7 static against 0 dynamic (the brief's example) |
 | `tests/mine/08_runtime_div_zero.ml` | division by zero |
 | `tests/mine/16_mod_by_zero.ml` | modulo by zero |
+| `tests/mine/23_negative_exponent.ml` | negative exponent in `^` |
+| `tests/mine/21_short_circuit.ml` | `and` does not evaluate its right operand |
+| `tests/mine/22_lazy_if.ml` | the untaken branch of `if` is not evaluated |

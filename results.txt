@@ -476,6 +476,31 @@ $ python3 minilang.py run tests/mine/22_lazy_if.ml --scope=dynamic
 1
 [PASS] expected: 1
 
+=== tests/mine/23_negative_exponent.ml
+# Type-correct, but '^' is given a negative exponent at run time
+# expect ast: (let e (- 0 1) (^ 2 e))
+# expect check: OK
+# expect static: RUNTIME ERROR: negative exponent
+# expect dynamic: RUNTIME ERROR: negative exponent
+let e = 0 - 1 in
+2 ^ e
+
+$ python3 minilang.py ast tests/mine/23_negative_exponent.ml
+(let e (- 0 1) (^ 2 e))
+[PASS] expected: (let e (- 0 1) (^ 2 e))
+
+$ python3 minilang.py check tests/mine/23_negative_exponent.ml
+OK
+[PASS] expected: OK
+
+$ python3 minilang.py run tests/mine/23_negative_exponent.ml --scope=static
+RUNTIME ERROR: negative exponent
+[PASS] expected: RUNTIME ERROR: negative exponent
+
+$ python3 minilang.py run tests/mine/23_negative_exponent.ml --scope=dynamic
+RUNTIME ERROR: negative exponent
+[PASS] expected: RUNTIME ERROR: negative exponent
+
 === tests/public/01_arithmetic.ml
 # Precedence of + - * / and a single ^
 # expect ast: (- (+ 1 (* 2 (^ 3 2))) (/ 8 4))
@@ -927,4 +952,4 @@ $ python3 minilang.py check tests/task3/20_recursion_error.ml
 TYPE ERROR: undeclared function 'f'
 [PASS] expected: TYPE ERROR: undeclared function 'f'
 
-147/147 passed
+151/151 passed
