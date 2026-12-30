@@ -11,12 +11,23 @@
 Program = Expr ;
 
 (* General expressions.
-   LetExpr, FunExpr and IfExpr are alternatives of Primary rather than of
-   Expr, so a binding or a conditional may appear wherever an operand may,
-   as in 1 + (let x = 2 in x). Listing them in both places would give two
-   derivations for the same string, so they appear only under Primary. *)
+   LetExpr, FunExpr and IfExpr are alternatives of Expr and of nothing else.
+   They are deliberately NOT alternatives of Primary. Each of them ends in a
+   trailing Expr, which derives the loosest level, so if one could also be an
+   operand then a string such as
 
-Expr = OrExpr ;
+       1 - let x = 2 in x - 100
+
+   would have two derivations: the trailing Expr could take "x - 100", or it
+   could stop at "x" and leave "- 100" to apply outside the binding. Confining
+   them to Expr removes that second reading. A binding may still appear
+   wherever an operand may, by bracketing it, as in 1 + (let x = 2 in x),
+   which reaches LetExpr through the "(", Expr, ")" alternative of Primary. *)
+
+Expr = LetExpr
+     | FunExpr
+     | IfExpr
+     | OrExpr ;
 
 (* Variable binding *)
 
@@ -72,9 +83,6 @@ Primary = Integer
         | Identifier
         | CallExpr
         | MaxExpr
-        | LetExpr
-        | FunExpr
-        | IfExpr
         | "(", Expr, ")" ;
 
 (* Function invocation *)
