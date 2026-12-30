@@ -10,7 +10,7 @@ library only (no external packages, no parser generators).
 | Shani Alwis | 25440591 | Task 1 (syntax), Task 3 (static semantics) |
 | Kasundi Bandaranayake | 25440642 | Task 2 (lexer and parser), Task 4 (dynamic semantics) |
 
-Video (unlisted YouTube): _TODO: paste URL before submitting_
+Video (unlisted YouTube): https://youtu.be/2KH91Nebris
 
 ## Variant
 
