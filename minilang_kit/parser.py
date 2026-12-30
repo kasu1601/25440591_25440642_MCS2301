@@ -73,6 +73,15 @@ class Parser:
         return node
 
     def parse_expr(self) -> Node:
+        # LetExpr, FunExpr and IfExpr are alternatives of Expr, not of Primary:
+        # each ends in a trailing Expr, so allowing one as an operand would make
+        # '1 - let x = 2 in x - 100' ambiguous. See the note in grammar.ebnf.
+        tok = self.peek()
+        if tok.kind == "KEYWORD":
+            if tok.value == "let":
+                return self.parse_let()
+            if tok.value == "if":
+                return self.parse_if()
         return self.parse_or()
 
     def parse_or(self) -> Node:
@@ -160,10 +169,6 @@ class Parser:
             if tok.value == "false":
                 self.advance()
                 return Bool(False)
-            if tok.value == "let":
-                return self.parse_let()
-            if tok.value == "if":
-                return self.parse_if()
         if self.check("OP", "("):
             self.advance()
             node = self.parse_expr()
