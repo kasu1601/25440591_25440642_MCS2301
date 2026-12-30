@@ -15,7 +15,7 @@ so "# expect check: TYPE ERROR" accepts any type-error message and
 Usage:
     python run_tests.py                       # runs every .ml file under tests/
     python run_tests.py --cmd "java -jar minilang.jar"
-    python run_tests.py tests/public tests/mine --out results.txt
+    python run_tests.py tests/public tests/group --out results.txt
 """
 import argparse
 import glob
